@@ -2,6 +2,7 @@ import './App.css'
 import NavBar from './components/NavBar/NavBar'
 import SignUp from './components/SignUp/SignUp'
 import SignIn from './components/Signin/Signin'
+import HootList from './components/HootList/HootList'
 import { Route, Routes } from 'react-router-dom'
 import * as authService from './services/authService.js'
 import { useState } from 'react'
@@ -30,7 +31,7 @@ const App = () => {
     <>
       <NavBar user={user} handleSignOut={handleSignOut} />
       <Routes>
-          <Route path='/' element={<h1>Hello world!</h1>} />
+          <Route path='/' element={<HootList user={user} />} />
           <Route path='/sign-up' element={<SignUp handleSignUp={handleSignUp} />} />
           <Route path='/sign-in' element={<SignIn handleSignIn={handleSignIn} />} />
           <Route path='*' element={<h1>404</h1>} />
